@@ -6,13 +6,16 @@
 
 ## Agent workflow
 
-AI agents should use installed package skills through the shared gateway. IDE
-users may continue to use the MCP endpoint.
+AI agents can use `dccmcp` for discovery and calls; the default local
+profile may call an instance directly, while gateway routing is available.
+IDE users may use the MCP endpoint. Prefer typed skills and tools over raw scripts.
 
 ### Install or update the CLI
 
-`dcc-mcp-cli` is the preferred control path for every shell-capable agent. If
-it is missing, ask the user before installing the latest official release:
+`dccmcp` is the preferred control path for shell-capable agents.
+The `dcc-mcp-cli` executable remains a compatibility alias. If `dccmcp` is
+missing, even when an older `dcc-mcp-cli` exists, ask the user before
+installing the latest official release:
 
 ```bash
 # Linux/macOS
@@ -25,45 +28,50 @@ powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/dcc
 Keep an official build current through the release manifest:
 
 ```bash
-dcc-mcp-cli update check
-dcc-mcp-cli update apply
+dccmcp update check
+dccmcp update
 ```
 
-`update apply` downloads and stages the latest CLI for the next launch. It
+`update` checks, downloads, and stages the latest CLI for the next eligible launch. Help, version, and
+read-only inspection commands do not apply a staged update. It
 does not update a running `dcc-mcp-server`; update that server in its own
 environment.
 
 ```bash
-dcc-mcp-cli dcc-types
-dcc-mcp-cli list
-dcc-mcp-cli search --query "<task>" --dcc-type <host>
-dcc-mcp-cli describe <tool-slug>
-dcc-mcp-cli call <tool-slug> --json '{"key":"value"}'
+dccmcp dcc-types
+dccmcp list
+dccmcp search --query "<task>" --dcc-type <host>
+# Follow the returned next_step before calling the selected tool.
+dccmcp call <tool-slug> --json '{"key":"value"}'
 ```
 
-If the package skill is not active, call
-`dcc-mcp-cli load-skill <skill-name> --dcc-type <host>`. After the task,
-query `dcc-mcp-cli stats --range 24h --session-id <task-id>` and pass only
-bounded evidence to the `review_skill_improvement` prompt from
-`dcc-mcp-skills-creator`.
+`dcc-types` reports release-catalog support; `list` reports live sessions. If a
+search returns a `next_step`, follow it to load a skill, describe the tool, or call it as directed. For post-task improvement,
+route task calls with `--require-gateway --agent-session-id <task-id>`, then
+query `dccmcp stats --range 24h --session-id <task-id>`. Direct local MCP
+calls are not included in gateway statistics. Pass the bounded evidence to
+the `review_skill_improvement` prompt from `dcc-mcp-skills-creator`.
 
 
 DCC-neutral skills for finding and downloading license-safe media used by content and game demos.
 
 - `pexels-video-assets` searches the official Pexels API and downloads selected video files.
 - `mixkit-free-assets` downloads selected Mixkit music, sound effects, and explicit AE template ZIPs.
-- `github-release-plugins` inspects licensed open-source GitHub projects and downloads release assets with SHA-256 verification metadata.
+- `github-release-plugins` inspects licensed open-source GitHub projects and downloads release assets and records their computed SHA-256 and repository license metadata.
 - `game-icons-assets` searches and downloads CC BY 3.0 SVG icons from Game-Icons.net.
-- `google-font-assets` searches Google Fonts and downloads one verified font variant with its family license; keyless mode provides the pinned Noto Sans SC Regular fallback.
+- `google-font-assets` searches Google Fonts and downloads one font variant with its family license; keyless mode provides the pinned Noto Sans SC Regular fallback.
 
-Every download returns a validated `AssetDescriptor` with a local file, original source URL,
-creator when available, and license information. The skills never import files into Adobe apps;
-pass the descriptor to an adapter skill for that step.
+Media and font downloads return a validated `AssetDescriptor` with a local file, source URL,
+and available attribution and license information. GitHub plugin downloads instead return a
+`plugin_package` containing the local path, source, repository license, size, and computed SHA-256.
+That digest is not compared with an independently trusted checksum, and the repository license
+does not establish the license of each release binary. The skills do not import into Adobe apps;
+pass an appropriate result to an adapter skill for that step.
 
 Pexels requires `PEXELS_API_KEY`. Google Fonts search and general downloads require `GOOGLE_FONTS_API_KEY`;
 without one, `google-font-assets` v0.2.0 accepts only exact `Noto Sans SC` / `regular` and verifies the font and OFL license against an immutable official noto-cjk revision.
 Mixkit downloads are resolved from current listing/item pages.
-GitHub plugin downloads require a public repository with a declared open-source SPDX license.
+GitHub plugin downloads require a public repository with a recognized SPDX license identifier.
 This repository does not redistribute third-party media, templates, or plugin binaries.
 
 ## Showcases
@@ -86,7 +94,7 @@ This repository does not redistribute third-party media, templates, or plugin bi
 
 ### GitHub release plugins
 
-![Licensed release inspection, checksum verification, and manual plugin review](docs/images/github-release-plugins-showcase.webp)
+![Licensed release inspection, SHA-256 calculation, and manual plugin review](docs/images/github-release-plugins-showcase.webp)
 
 These are original workflow illustrations; no third-party thumbnails, logos, or interface captures
 are reproduced.
