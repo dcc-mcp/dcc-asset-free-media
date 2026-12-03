@@ -53,7 +53,8 @@ calls are not included in gateway statistics. Pass the bounded evidence to
 the `review_skill_improvement` prompt from `dcc-mcp-skills-creator`.
 
 
-DCC-neutral skills for finding and downloading license-safe media used by content and game demos.
+DCC-neutral skills for finding and downloading media used by content and game demos.
+Review each item's source and license terms before use.
 
 - `pexels-video-assets` searches the official Pexels API and downloads selected video files.
 - `mixkit-free-assets` downloads selected Mixkit music, sound effects, and explicit AE template ZIPs.
