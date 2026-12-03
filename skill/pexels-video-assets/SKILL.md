@@ -21,3 +21,7 @@ Use this skill to find free stock video through the official Pexels API. Set `PE
 Search first, retain the returned creator and source URL, then download the selected video ID.
 The download result contains a validated `asset_descriptor` for handoff to Premiere Pro, After
 Effects, or another DCC adapter. Follow the Pexels license and API attribution guidelines.
+
+The `max_width` preference selects the widest available file within the limit; if none fits,
+the widest available file is selected instead. Downloads can overwrite an existing same-name
+file in `output_dir`; use a new or empty directory.

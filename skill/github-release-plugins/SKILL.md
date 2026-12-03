@@ -21,3 +21,4 @@ the result records its source URL, version, license, local path, size, and SHA-2
 
 This skill downloads but never installs or executes plugin binaries. Host compatibility and trust
 remain separate user decisions.
+Downloads can overwrite an existing same-name file in `output_dir`; use a new or empty directory.

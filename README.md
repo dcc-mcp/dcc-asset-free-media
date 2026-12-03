@@ -74,6 +74,11 @@ Mixkit downloads are resolved from current listing/item pages.
 GitHub plugin downloads require a public repository with a recognized SPDX license identifier.
 This repository does not redistribute third-party media, templates, or plugin binaries.
 
+Download tools can overwrite existing files with the same generated name in
+`output_dir`; use a new or empty directory. Their current schemas mark them
+non-destructive despite this behavior. Google Fonts replaces the font and license
+separately, so a later failure can leave only one file updated.
+
 ## Showcases
 
 ### Pexels video assets

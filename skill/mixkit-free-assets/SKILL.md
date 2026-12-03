@@ -24,3 +24,4 @@ Every result carries the item-specific Mixkit license link.
 
 Downloads return a validated `asset_descriptor`. This skill does not redistribute files, bypass
 sign-in, or automate premium Envato Elements content.
+Downloads can overwrite an existing same-name file in `output_dir`; use a new or empty directory.

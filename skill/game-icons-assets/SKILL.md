@@ -20,3 +20,4 @@ Use this skill for HUD, inventory, ability, and other game UI icons. Search firs
 the selected repository path. Every result retains its author and required CC BY 3.0 attribution.
 
 The skill returns the original SVG only. Rasterization and DCC import stay with the consuming tool.
+Downloads can overwrite an existing same-name file in `output_dir`; use a new or empty directory.
